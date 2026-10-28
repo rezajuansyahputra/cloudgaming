@@ -3,7 +3,6 @@ package com.mycompany.cloudgaming;
 import java.util.ArrayList;
 
 public class MemberPremium extends Member implements RiwayatProgres, ModeLiveStreaming {
-
     private static final String[] PILIHAN_RESOLUSI = {"720p", "1080p", "1440p", "4K"};
 
     private static final int MAKS_RIWAYAT = 5;
@@ -11,7 +10,7 @@ public class MemberPremium extends Member implements RiwayatProgres, ModeLiveStr
     private String resolusi;
     private final ArrayList<String> riwayatProgres = new ArrayList<>();
 
-    public MemberPremium(String username, String email, String resolusi) {
+    public MemberPremium(String username, String email, String resolusi) throws DataTidakValidException {
         super(username, email);
         setResolusi(resolusi);
     }
@@ -21,11 +20,11 @@ public class MemberPremium extends Member implements RiwayatProgres, ModeLiveStr
         return resolusi;
     }
 
-    public void setResolusi(String resolusi) {
+    public void setResolusi(String resolusi) throws DataTidakValidException {
         if (resolusiDiizinkan(resolusi)) {
             this.resolusi = resolusi.trim();
         } else {
-            throw new IllegalArgumentException("Resolusi premium tidak tersedia.");
+            throw new DataTidakValidException("Resolusi premium tidak tersedia.");
         }
     }
 
@@ -83,7 +82,6 @@ public class MemberPremium extends Member implements RiwayatProgres, ModeLiveStr
         return "Premium";
     }
 
-    
     @Override
     public boolean tambahWaktuBermain(int menit) {
         super.tambahDurasiBermain(menit);

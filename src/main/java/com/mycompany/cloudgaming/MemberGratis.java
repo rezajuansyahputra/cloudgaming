@@ -1,11 +1,10 @@
 package com.mycompany.cloudgaming;
 
 public class MemberGratis extends Member {
-
     private static final int BATAS_WAKTU_HARIAN = 30;
     private static final String RESOLUSI_TETAP = "720p";
 
-    public MemberGratis(String username, String email) {
+    public MemberGratis(String username, String email) throws DataTidakValidException {
         super(username, email);
     }
 

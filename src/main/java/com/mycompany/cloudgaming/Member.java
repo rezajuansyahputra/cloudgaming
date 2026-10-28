@@ -1,7 +1,6 @@
 package com.mycompany.cloudgaming;
 
 public abstract class Member {
-
     private int idMember;
     private String username;
     private String email;
@@ -9,7 +8,7 @@ public abstract class Member {
 
     private static int totalMemberTerdaftar = 0;
 
-    public Member(String username, String email) {
+    public Member(String username, String email) throws DataTidakValidException {
         setUsername(username);
         setEmail(email);
         this.durasiBermainHariIni = 0;
@@ -37,19 +36,19 @@ public abstract class Member {
         return totalMemberTerdaftar;
     }
 
-    public void setUsername(String username) {
+    public void setUsername(String username) throws DataTidakValidException {
         if (username != null && !username.trim().isEmpty()) {
             this.username = username.trim();
         } else {
-            throw new IllegalArgumentException("Username tidak boleh kosong.");
+            throw new DataTidakValidException("Username tidak boleh kosong.");
         }
     }
 
-    public void setEmail(String email) {
+    public void setEmail(String email) throws DataTidakValidException {
         if (email != null && email.trim().contains("@")) {
             this.email = email.trim();
         } else {
-            throw new IllegalArgumentException("Email harus memiliki format yang benar.");
+            throw new DataTidakValidException("Email harus memiliki format yang benar (mengandung '@').");
         }
     }
 
@@ -117,7 +116,6 @@ public abstract class Member {
     public void mulaiSesi(String namaGame, int menit) {
         mulaiSesi(namaGame);
         boolean berhasil = tambahWaktuBermain(menit);
-
         if (berhasil) {
             System.out.printf("   Sesi %d menit tercatat. Total main hari ini: %d menit.%n",
                     menit, durasiBermainHariIni);

@@ -1,22 +1,17 @@
 package com.mycompany.cloudgaming;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class CloudGaming {
-    private static final ArrayList<Member> daftarMember = new ArrayList<>();
-
-    private static final HashMap<String, String> katalogGame = new HashMap<>();
+    private static final PlatformCloudGaming platform = new PlatformCloudGaming("Cloud Gaming Nusantara");
 
     private static final Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
         try {
             isiDataAwal();
-            isiKatalogAwal();
+            platform.bukaPlatform();
             jalankanMenu();
         } catch (DataTidakValidException e) {
             System.out.println("Gagal memuat data awal: " + e.getMessage());
@@ -27,19 +22,16 @@ public class CloudGaming {
     }
 
     private static void isiDataAwal() throws DataTidakValidException {
-        daftarMember.add(new MemberGratis("Reza", "reza@gmail.com"));
-        daftarMember.add(new MemberPremium("Farel", "farel@gmail.com", "1080p"));
-        daftarMember.add(new MemberGratis("Reval", "reval@gmail.com"));
-        daftarMember.add(new MemberPremium("Dava", "dava@gmail.com", "4K"));
-        daftarMember.add(new MemberGratis("Aldi", "aldi@gmail.com"));
-        daftarMember.add(new MemberVIP("Rizky", "rizky@gmail.com"));
-        daftarMember.add(new MemberVIP("Salsa", "salsa@gmail.com"));
-    }
-
-    private static void isiKatalogAwal() {
-        katalogGame.put("G001", "Cyberpunk 2077");
-        katalogGame.put("G002", "Elden Ring");
-        katalogGame.put("G003", "Forza Horizon 5");
+        platform.tambahMember(new MemberGratis("Reza", "reza@gmail.com"));
+        platform.tambahMember(new MemberPremium("Farel", "farel@gmail.com", "1080p"));
+        platform.tambahMember(new MemberGratis("Reval", "reval@gmail.com"));
+        platform.tambahMember(new MemberPremium("Dava", "dava@gmail.com", "4K"));
+        platform.tambahMember(new MemberGratis("Aldi", "aldi@gmail.com"));
+        platform.tambahMember(new MemberVIP("Rizky", "rizky@gmail.com"));
+        platform.tambahMember(new MemberVIP("Salsa", "salsa@gmail.com"));
+        platform.tambahGame(new Game("G001", "Cyberpunk 2077", "Action RPG"));
+        platform.tambahGame(new Game("G002", "Elden Ring", "Action RPG"));
+        platform.tambahGame(new Game("G003", "Forza Horizon 5", "Racing"));
     }
 
     private static void jalankanMenu() {
@@ -53,7 +45,7 @@ public class CloudGaming {
                         tambahDataBaru();
                         break;
                     case 2:
-                        tampilkanSemuaData();
+                        platform.lihatSemuaMember();
                         break;
                     case 3:
                         aksiMember();
@@ -68,6 +60,12 @@ public class CloudGaming {
                         menuKatalogGame();
                         break;
                     case 7:
+                        platform.tampilkanInfoPlatform();
+                        break;
+                    case 8:
+                        menuTransaksi();
+                        break;
+                    case 9:
                         System.out.println("\nProgram selesai. Terima kasih.");
                         break;
                     default:
@@ -77,10 +75,12 @@ public class CloudGaming {
                 System.out.println("Terjadi Kesalahan: " + e.getMessage());
             } catch (MemberTidakDitemukanException e) {
                 System.out.println("Pencarian Gagal: " + e.getMessage());
+            } catch (GameTidakDitemukanException e) {
+                System.out.println("Pencarian Gagal: " + e.getMessage());
             } catch (DataTidakValidException e) {
                 System.out.println("Data Tidak Valid: " + e.getMessage());
             }
-        } while (pilihan != 7);
+        } while (pilihan != 9);
     }
 
     private static void tampilkanMenu() {
@@ -93,7 +93,9 @@ public class CloudGaming {
         System.out.println("4. Layanan Streaming Game");
         System.out.println("5. Fitur Paket Member");
         System.out.println("6. Katalog Game");
-        System.out.println("7. Keluar");
+        System.out.println("7. Info Platform & Server");
+        System.out.println("8. Transaksi Sesi Bermain");
+        System.out.println("9. Keluar");
         System.out.println("============================================");
     }
 
@@ -123,14 +125,14 @@ public class CloudGaming {
                 default:
                     throw new DataTidakValidException("Tipe member tidak tersedia.");
             }
-            daftarMember.add(baru);
+            platform.tambahMember(baru);
             System.out.println("Member " + baru.getTipe() + " berhasil ditambahkan.");
             System.out.println(baru.getKeteranganKuota());
             System.out.println("Resolusi: " + baru.getResolusi());
         } catch (DataTidakValidException e) {
             System.out.println("Gagal menambahkan: " + e.getMessage());
         } finally {
-            System.out.println("Blok finally: proses pendaftaran selesai. Jumlah data pada ArrayList: " + daftarMember.size());
+            System.out.println("Blok finally: proses pendaftaran selesai. Jumlah data pada ArrayList: " + platform.getJumlahMember());
         }
     }
 
@@ -147,32 +149,6 @@ public class CloudGaming {
         return pilihan[nomor - 1];
     }
 
-    private static void tampilkanSemuaData() {
-        System.out.println("\n============= SELURUH DATA MEMBER =============");
-        if (daftarMember.isEmpty()) {
-            System.out.println("Belum ada data member.");
-            return;
-        }
-        int gratis = 0, premium = 0, vip = 0;
-        for (int i = 0; i < daftarMember.size(); i++) {
-            daftarMember.get(i).tampilkanInfo();
-            System.out.println("------------------------------------------------");
-            switch (daftarMember.get(i).getTipe()) {
-                case "Gratis":
-                    gratis++;
-                    break;
-                case "Premium":
-                    premium++;
-                    break;
-                default:
-                    vip++;
-            }
-        }
-        System.out.println("Jumlah data pada ArrayList : " + daftarMember.size());
-        System.out.println("Total member terdaftar     : " + Member.getTotalMemberTerdaftar());
-        System.out.printf("Komposisi                  : Gratis=%d | Premium=%d | VIP=%d%n", gratis, premium, vip);
-    }
-
     private static void aksiMember() throws MemberTidakDitemukanException, DataTidakValidException {
         System.out.println("\n============= PENCARIAN / AKSI =============");
         System.out.println("1. Cari berdasarkan ID");
@@ -183,7 +159,7 @@ public class CloudGaming {
         switch (aksi) {
             case 1:
                 try {
-                    tampilkanHasilPencarian(cariMember(bacaInteger("Masukkan ID: ")));
+                    tampilkanHasilPencarian(platform.cariMember(bacaInteger("Masukkan ID: ")));
                 } catch (MemberTidakDitemukanException e) {
                     System.out.println("Pencarian Gagal: " + e.getMessage());
                 } finally {
@@ -192,7 +168,7 @@ public class CloudGaming {
                 break;
             case 2:
                 try {
-                    tampilkanHasilPencarian(cariMember(bacaString("Masukkan username: ")));
+                    tampilkanHasilPencarian(platform.cariMember(bacaString("Masukkan username: ")));
                 } catch (MemberTidakDitemukanException e) {
                     System.out.println("Pencarian Gagal: " + e.getMessage());
                 } finally {
@@ -210,31 +186,13 @@ public class CloudGaming {
         }
     }
 
-    private static Member cariMember(int id) throws MemberTidakDitemukanException {
-        for (int i = 0; i < daftarMember.size(); i++) {
-            if (daftarMember.get(i).cariMember(id)) {
-                return daftarMember.get(i);
-            }
-        }
-        throw new MemberTidakDitemukanException("Member dengan ID " + id + " tidak ditemukan.");
-    }
-
-    private static Member cariMember(String username) throws MemberTidakDitemukanException {
-        for (int i = 0; i < daftarMember.size(); i++) {
-            if (daftarMember.get(i).cariMember(username)) {
-                return daftarMember.get(i);
-            }
-        }
-        throw new MemberTidakDitemukanException("Member dengan username '" + username + "' tidak ditemukan.");
-    }
-
     private static void tampilkanHasilPencarian(Member member) {
         System.out.println("\nData ditemukan:");
         member.tampilkanInfo();
     }
 
     private static void tambahWaktuMember() throws MemberTidakDitemukanException, DataTidakValidException {
-        Member member = cariMember(bacaInteger("Masukkan ID member: "));
+        Member member = platform.cariMember(bacaInteger("Masukkan ID member: "));
         int menit = bacaInteger("Tambahkan waktu bermain (menit): ");
         if (menit <= 0) {
             throw new DataTidakValidException("Waktu harus lebih dari 0 menit.");
@@ -248,7 +206,7 @@ public class CloudGaming {
     }
 
     private static void ubahResolusiPremium() throws MemberTidakDitemukanException, DataTidakValidException {
-        Member member = cariMember(bacaInteger("Masukkan ID member Premium: "));
+        Member member = platform.cariMember(bacaInteger("Masukkan ID member Premium: "));
         if (member instanceof MemberPremium) {
             MemberPremium premium = (MemberPremium) member;
             premium.setResolusi(pilihResolusiPremium());
@@ -270,7 +228,7 @@ public class CloudGaming {
         int pilihan = bacaInteger("Pilih layanan: ");
         switch (pilihan) {
             case 1:
-                Member member = cariMember(bacaInteger("Masukkan ID member: "));
+                Member member = platform.cariMember(bacaInteger("Masukkan ID member: "));
                 String game = bacaString("Nama game: ");
                 int menit = bacaInteger("Durasi bermain (menit): ");
                 mulaiStreaming(member, game, menit);
@@ -298,21 +256,21 @@ public class CloudGaming {
     }
 
     private static void streamingSemuaMember() {
-        if (daftarMember.isEmpty()) {
+        if (platform.getJumlahMember() == 0) {
             System.out.println("Belum ada data member.");
             return;
         }
         String game = bacaString("Nama game yang dimainkan semua member: ");
         int menit = bacaInteger("Durasi bermain tiap member (menit): ");
         System.out.println("\n====== SESI BERMAIN SELURUH MEMBER ======");
-        for (int i = 0; i < daftarMember.size(); i++) {
-            mulaiStreaming(daftarMember.get(i), game, menit);
+        for (int i = 0; i < platform.getJumlahMember(); i++) {
+            mulaiStreaming(platform.getMember(i), game, menit);
         }
         System.out.println("\nCatatan: hasil tiap member berbeda karena dynamic binding.");
     }
 
     private static void tampilkanTagihan() throws DataTidakValidException {
-        if (daftarMember.isEmpty()) {
+        if (platform.getJumlahMember() == 0) {
             System.out.println("Belum ada data member.");
             return;
         }
@@ -325,8 +283,8 @@ public class CloudGaming {
                 "ID", "Username", "Tipe", "Resolusi", "Per Bulan", "Total " + bulan + " bln");
         System.out.println("---------------------------------------------------");
         int totalSemua = 0;
-        for (int i = 0; i < daftarMember.size(); i++) {
-            Member m = daftarMember.get(i);
+        for (int i = 0; i < platform.getJumlahMember(); i++) {
+            Member m = platform.getMember(i);
             int total = m.hitungBiaya(bulan);
             totalSemua += total;
             System.out.printf("%-4d %-10s %-8s %-8s %,12d %,14d%n",
@@ -335,7 +293,7 @@ public class CloudGaming {
         }
         System.out.println("---------------------------------------------------");
         System.out.printf("Total pendapatan %d bulan: Rp %,d%n", bulan, totalSemua);
-        Member contoh = daftarMember.get(daftarMember.size() - 1);
+        Member contoh = platform.getMember(platform.getJumlahMember() - 1);
         System.out.printf("Contoh diskon 10%% untuk %s (%d bulan): Rp %,d%n",
                 contoh.getUsername(), bulan, contoh.hitungBiaya(bulan, 10.0));
     }
@@ -351,23 +309,23 @@ public class CloudGaming {
         int pilihan = bacaInteger("Pilih fitur: ");
         switch (pilihan) {
             case 1:
-                prosesFiturPaket(cariMember(bacaInteger("Masukkan ID member: ")));
+                prosesFiturPaket(platform.cariMember(bacaInteger("Masukkan ID member: ")));
                 break;
             case 2:
-                for (int i = 0; i < daftarMember.size(); i++) {
-                    prosesFiturPaket(daftarMember.get(i));
+                for (int i = 0; i < platform.getJumlahMember(); i++) {
+                    prosesFiturPaket(platform.getMember(i));
                 }
                 break;
             case 3:
-                Member penyimpan = cariMember(bacaInteger("Masukkan ID member: "));
+                Member penyimpan = platform.cariMember(bacaInteger("Masukkan ID member: "));
                 prosesSimpanProgres(penyimpan, bacaString("Nama game: "));
                 break;
             case 4:
-                Member penyiar = cariMember(bacaInteger("Masukkan ID member: "));
+                Member penyiar = platform.cariMember(bacaInteger("Masukkan ID member: "));
                 prosesLiveStreaming(penyiar, bacaString("Nama game: "));
                 break;
             case 5:
-                prosesRiwayatProgres(cariMember(bacaInteger("Masukkan ID member: ")));
+                prosesRiwayatProgres(platform.cariMember(bacaInteger("Masukkan ID member: ")));
                 break;
             case 6:
                 jalankanSemuaFitur();
@@ -413,17 +371,17 @@ public class CloudGaming {
     }
 
     private static void jalankanSemuaFitur() {
-        if (daftarMember.isEmpty()) {
+        if (platform.getJumlahMember() == 0) {
             System.out.println("Belum ada data member.");
             return;
         }
         String game = bacaString("Nama game: ");
         System.out.println("\n====== FITUR PAKET SELURUH MEMBER ======");
-        for (int i = 0; i < daftarMember.size(); i++) {
-            prosesFiturPaket(daftarMember.get(i));
-            prosesSimpanProgres(daftarMember.get(i), game);
-            prosesRiwayatProgres(daftarMember.get(i));
-            prosesLiveStreaming(daftarMember.get(i), game);
+        for (int i = 0; i < platform.getJumlahMember(); i++) {
+            prosesFiturPaket(platform.getMember(i));
+            prosesSimpanProgres(platform.getMember(i), game);
+            prosesRiwayatProgres(platform.getMember(i));
+            prosesLiveStreaming(platform.getMember(i), game);
         }
         System.out.println("\nCatatan: abstract method dijalankan semua subclass, sedangkan method interface");
         System.out.println("hanya dijalankan oleh member yang lolos pengecekan instanceof.");
@@ -443,7 +401,7 @@ public class CloudGaming {
                 cariGame();
                 break;
             case 3:
-                tampilkanSemuaGame();
+                platform.lihatSemuaGame();
                 break;
             default:
                 System.out.println("Pilihan menu katalog tidak tersedia.");
@@ -451,42 +409,52 @@ public class CloudGaming {
     }
 
     private static void tambahGame() throws DataTidakValidException {
-        String kode = bacaString("Kode game (contoh G004): ").toUpperCase();
+        String kode = bacaString("Kode game (contoh G004): ");
         String judul = bacaString("Judul game: ");
-        if (kode.isEmpty() || judul.isEmpty()) {
-            throw new DataTidakValidException("Kode dan judul game tidak boleh kosong.");
-        }
-        if (katalogGame.containsKey(kode)) {
-            throw new DataTidakValidException("Kode game '" + kode + "' sudah terdaftar untuk '" + katalogGame.get(kode) + "'.");
-        }
-        katalogGame.put(kode, judul);
-        System.out.println("Game '" + judul + "' berhasil ditambahkan dengan kode " + kode + ".");
+        String genre = bacaString("Genre game: ");
+        Game baru = new Game(kode, judul, genre);
+        platform.tambahGame(baru);
+        System.out.println("Game '" + baru.getJudul() + "' berhasil ditambahkan dengan kode " + baru.getKode() + ".");
     }
 
     private static void cariGame() {
-        String kode = bacaString("Masukkan kode game: ").toUpperCase();
-        if (katalogGame.containsKey(kode)) {
-            System.out.println("Game ditemukan: " + kode + " -> " + katalogGame.get(kode));
-        } else {
-            System.out.println("Kode game '" + kode + "' tidak terdaftar.");
+        String kode = bacaString("Masukkan kode game: ");
+        try {
+            Game game = platform.cariGame(kode);
+            System.out.println("Game ditemukan:");
+            game.tampilkanInfo();
+        } catch (GameTidakDitemukanException e) {
+            System.out.println("Pencarian Gagal: " + e.getMessage());
         }
     }
 
-    private static void tampilkanSemuaGame() {
-        System.out.println("\n============== DAFTAR GAME ==============");
-        if (katalogGame.isEmpty()) {
-            System.out.println("Katalog game masih kosong.");
+    private static void menuTransaksi() throws MemberTidakDitemukanException, GameTidakDitemukanException, DataTidakValidException {
+        System.out.println("\n======== TRANSAKSI SESI BERMAIN (Association) ========");
+        System.out.println("1. Transaksi untuk satu member");
+        System.out.println("2. Transaksi untuk seluruh member");
+        int pilihan = bacaInteger("Pilih transaksi: ");
+        if (pilihan != 1 && pilihan != 2) {
+            System.out.println("Pilihan transaksi tidak tersedia.");
             return;
         }
-        System.out.printf("%-8s %-25s%n", "Kode", "Judul Game");
-        System.out.println("-----------------------------------------");
-        ArrayList<String> kodeUrut = new ArrayList<>(katalogGame.keySet());
-        Collections.sort(kodeUrut);
-        for (String kode : kodeUrut) {
-            System.out.printf("%-8s %-25s%n", kode, katalogGame.get(kode));
+        Member member = null;
+        if (pilihan == 1) {
+            member = platform.cariMember(bacaInteger("Masukkan ID member: "));
         }
-        System.out.println("-----------------------------------------");
-        System.out.println("Jumlah game pada HashMap: " + katalogGame.size());
+        platform.lihatSemuaGame();
+        Game game = platform.cariGame(bacaString("Masukkan kode game: "));
+        int menit = bacaInteger("Durasi bermain (menit): ");
+        if (menit <= 0) {
+            throw new DataTidakValidException("Durasi bermain harus lebih dari 0 menit.");
+        }
+        if (pilihan == 1) {
+            TransaksiSesiBermain.prosesSesi(member, game, menit);
+        } else {
+            for (int i = 0; i < platform.getJumlahMember(); i++) {
+                TransaksiSesiBermain.prosesSesi(platform.getMember(i), game, menit);
+            }
+            System.out.println("\nTotal transaksi yang sudah diproses: " + TransaksiSesiBermain.getJumlahTransaksi());
+        }
     }
 
     private static String bacaString(String pesan) {

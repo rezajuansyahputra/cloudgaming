@@ -1,10 +1,18 @@
 package com.mycompany.cloudgaming;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 
 public class PlatformCloudGaming {
+    private static final String NAMA_FILE_DATA = "data_cloudgaming.dat";
+
     private String nama;
     private ServerGame serverUtama;
     private ServerGame serverCadangan;
@@ -26,6 +34,7 @@ public class PlatformCloudGaming {
     public void bukaPlatform() {
         System.out.println("\n============================================");
         System.out.println("Platform " + nama + " resmi dibuka.");
+        System.out.println("Komponen internal yang aktif:");
         serverUtama.tampilkanInfoServer();
         serverCadangan.tampilkanInfoServer();
         System.out.println("============================================");
@@ -38,9 +47,9 @@ public class PlatformCloudGaming {
         serverUtama.tampilkanInfoServer();
         serverCadangan.tampilkanInfoServer();
         System.out.println("Total kapasitas   : " + (serverUtama.getKapasitasSlot() + serverCadangan.getKapasitasSlot()) + " slot");
-        System.out.println("Data yang dikelola :");
-        System.out.println("   Jumlah member : " + daftarMember.size());
-        System.out.println("   Jumlah game     : " + katalogGame.size());
+        System.out.println("Data yang dikelola:");
+        System.out.println("   Jumlah member pada ArrayList : " + daftarMember.size());
+        System.out.println("   Jumlah game pada HashMap     : " + katalogGame.size());
         System.out.println("=========================================");
     }
 
@@ -95,7 +104,7 @@ public class PlatformCloudGaming {
                     vip++;
             }
         }
-        System.out.println("Jumlah data  : " + daftarMember.size());
+        System.out.println("Jumlah data pada ArrayList : " + daftarMember.size());
         System.out.println("Total member terdaftar     : " + Member.getTotalMemberTerdaftar());
         System.out.printf("Komposisi                  : Gratis=%d | Premium=%d | VIP=%d%n", gratis, premium, vip);
     }
@@ -135,6 +144,48 @@ public class PlatformCloudGaming {
             System.out.printf("%-8s %-20s %-12s %6d%n", g.getKode(), g.getJudul(), g.getGenre(), g.getTotalSesi());
         }
         System.out.println("-----------------------------------------------");
-        System.out.println("Jumlah game: " + katalogGame.size());
+        System.out.println("Jumlah game pada HashMap: " + katalogGame.size());
+    }
+
+    public void simpanDataKeFile() {
+        try (ObjectOutputStream keluar = new ObjectOutputStream(new FileOutputStream(NAMA_FILE_DATA))) {
+            keluar.writeObject(daftarMember);
+            keluar.writeObject(katalogGame);
+            keluar.writeInt(Member.getTotalMemberTerdaftar());
+            keluar.writeInt(TransaksiSesiBermain.getJumlahTransaksi());
+            System.out.println("[OK] Data berhasil disimpan ke " + NAMA_FILE_DATA + " (" + daftarMember.size()
+                    + " member, " + katalogGame.size() + " game).");
+            LogAktivitas.catat("FILE | Data disimpan ke " + NAMA_FILE_DATA + " (" + daftarMember.size()
+                    + " member, " + katalogGame.size() + " game)");
+        } catch (IOException e) {
+            System.out.println("[ERROR] Gagal menyimpan data: " + e.getMessage());
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public boolean muatDataDariFile() {
+        File berkas = new File(NAMA_FILE_DATA);
+        if (!berkas.exists()) {
+            System.out.println("[INFO] File " + NAMA_FILE_DATA + " belum ada, program memakai data awal.");
+            return false;
+        }
+        try (ObjectInputStream masuk = new ObjectInputStream(new FileInputStream(berkas))) {
+            ArrayList<Member> memberDimuat = (ArrayList<Member>) masuk.readObject();
+            HashMap<String, Game> gameDimuat = (HashMap<String, Game>) masuk.readObject();
+            int totalMember = masuk.readInt();
+            int totalTransaksi = masuk.readInt();
+            daftarMember = memberDimuat;
+            katalogGame = gameDimuat;
+            Member.setTotalMemberTerdaftar(totalMember);
+            TransaksiSesiBermain.setJumlahTransaksi(totalTransaksi);
+            System.out.println("[OK] Data berhasil dimuat dari " + NAMA_FILE_DATA + " (" + daftarMember.size()
+                    + " member, " + katalogGame.size() + " game).");
+            LogAktivitas.catat("FILE | Data dimuat dari " + NAMA_FILE_DATA + " (" + daftarMember.size()
+                    + " member, " + katalogGame.size() + " game)");
+            return true;
+        } catch (IOException | ClassNotFoundException e) {
+            System.out.println("[ERROR] Gagal memuat data: " + e.getMessage());
+            return false;
+        }
     }
 }

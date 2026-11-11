@@ -3,6 +3,8 @@ package com.mycompany.cloudgaming;
 import java.util.ArrayList;
 
 public class MemberPremium extends Member implements RiwayatProgres, ModeLiveStreaming {
+    private static final long serialVersionUID = 1L;
+
     private static final String[] PILIHAN_RESOLUSI = {"720p", "1080p", "1440p", "4K"};
 
     private static final int MAKS_RIWAYAT = 5;

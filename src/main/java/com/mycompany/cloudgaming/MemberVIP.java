@@ -3,6 +3,8 @@ package com.mycompany.cloudgaming;
 import java.util.ArrayList;
 
 public class MemberVIP extends Member implements RiwayatProgres, ModeLiveStreaming {
+    private static final long serialVersionUID = 1L;
+
     private static final String RESOLUSI_TETAP = "4K";
     private static final int BIAYA_BULANAN = 199000;
     private static final int MENIT_PER_POIN = 10;

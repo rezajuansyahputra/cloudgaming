@@ -10,7 +10,9 @@ public class CloudGaming {
 
     public static void main(String[] args) {
         try {
-            isiDataAwal();
+            if (!platform.muatDataDariFile()) {
+                isiDataAwal();
+            }
             platform.bukaPlatform();
             jalankanMenu();
         } catch (DataTidakValidException e) {
@@ -66,7 +68,12 @@ public class CloudGaming {
                         menuTransaksi();
                         break;
                     case 9:
-                        System.out.println("\nProgram selesai. Terima kasih.");
+                        menuManajemenFile();
+                        break;
+                    case 10:
+                        System.out.println("\nMenyimpan data sebelum keluar...");
+                        platform.simpanDataKeFile();
+                        System.out.println("Program selesai. Terima kasih.");
                         break;
                     default:
                         System.out.println("Pilihan menu tidak tersedia.");
@@ -80,7 +87,7 @@ public class CloudGaming {
             } catch (DataTidakValidException e) {
                 System.out.println("Data Tidak Valid: " + e.getMessage());
             }
-        } while (pilihan != 9);
+        } while (pilihan != 10);
     }
 
     private static void tampilkanMenu() {
@@ -95,7 +102,8 @@ public class CloudGaming {
         System.out.println("6. Katalog Game");
         System.out.println("7. Info Platform & Server");
         System.out.println("8. Transaksi Sesi Bermain");
-        System.out.println("9. Keluar");
+        System.out.println("9. Manajemen File");
+        System.out.println("10. Keluar");
         System.out.println("============================================");
     }
 
@@ -126,13 +134,15 @@ public class CloudGaming {
                     throw new DataTidakValidException("Tipe member tidak tersedia.");
             }
             platform.tambahMember(baru);
+            LogAktivitas.catat("MEMBER | Menambahkan " + baru.getUsername() + " (ID " + baru.getIdMember()
+                    + ", tipe " + baru.getTipe() + ")");
             System.out.println("Member " + baru.getTipe() + " berhasil ditambahkan.");
             System.out.println(baru.getKeteranganKuota());
             System.out.println("Resolusi: " + baru.getResolusi());
         } catch (DataTidakValidException e) {
             System.out.println("Gagal menambahkan: " + e.getMessage());
         } finally {
-            System.out.println("Blok finally: proses pendaftaran selesai. Jumlah data pada ArrayList: " + platform.getJumlahMember());
+            System.out.println("proses pendaftaran selesai. " + platform.getJumlahMember());
         }
     }
 
@@ -163,7 +173,7 @@ public class CloudGaming {
                 } catch (MemberTidakDitemukanException e) {
                     System.out.println("Pencarian Gagal: " + e.getMessage());
                 } finally {
-                    System.out.println("Blok finally: pencarian berdasarkan ID selesai diproses.");
+                    System.out.println("pencarian berdasarkan ID selesai diproses.");
                 }
                 break;
             case 2:
@@ -172,7 +182,7 @@ public class CloudGaming {
                 } catch (MemberTidakDitemukanException e) {
                     System.out.println("Pencarian Gagal: " + e.getMessage());
                 } finally {
-                    System.out.println("Blok finally: pencarian berdasarkan username selesai diproses.");
+                    System.out.println("pencarian berdasarkan username selesai diproses.");
                 }
                 break;
             case 3:
@@ -266,7 +276,6 @@ public class CloudGaming {
         for (int i = 0; i < platform.getJumlahMember(); i++) {
             mulaiStreaming(platform.getMember(i), game, menit);
         }
-        System.out.println("\nCatatan: hasil tiap member berbeda karena dynamic binding.");
     }
 
     private static void tampilkanTagihan() throws DataTidakValidException {
@@ -383,12 +392,31 @@ public class CloudGaming {
             prosesRiwayatProgres(platform.getMember(i));
             prosesLiveStreaming(platform.getMember(i), game);
         }
-        System.out.println("\nCatatan: abstract method dijalankan semua subclass, sedangkan method interface");
-        System.out.println("hanya dijalankan oleh member yang lolos pengecekan instanceof.");
+    }
+
+    private static void menuManajemenFile() {
+        System.out.println("\n============= MANAJEMEN FILE =============");
+        System.out.println("1. Simpan data ke file (Serialization)");
+        System.out.println("2. Muat data dari file (Deserialization)");
+        System.out.println("3. Tampilkan log aktivitas (file teks)");
+        int pilihan = bacaInteger("Pilih menu file: ");
+        switch (pilihan) {
+            case 1:
+                platform.simpanDataKeFile();
+                break;
+            case 2:
+                platform.muatDataDariFile();
+                break;
+            case 3:
+                LogAktivitas.tampilkanLog();
+                break;
+            default:
+                System.out.println("Pilihan menu file tidak tersedia.");
+        }
     }
 
     private static void menuKatalogGame() throws DataTidakValidException {
-        System.out.println("\n============= KATALOG GAME (HashMap) =============");
+        System.out.println("\n============= KATALOG GAME =============");
         System.out.println("1. Tambah game baru");
         System.out.println("2. Cari game berdasarkan kode");
         System.out.println("3. Tampilkan semua game");
@@ -414,6 +442,7 @@ public class CloudGaming {
         String genre = bacaString("Genre game: ");
         Game baru = new Game(kode, judul, genre);
         platform.tambahGame(baru);
+        LogAktivitas.catat("GAME | Menambahkan " + baru.getKode() + " - " + baru.getJudul() + " (" + baru.getGenre() + ")");
         System.out.println("Game '" + baru.getJudul() + "' berhasil ditambahkan dengan kode " + baru.getKode() + ".");
     }
 
@@ -429,7 +458,7 @@ public class CloudGaming {
     }
 
     private static void menuTransaksi() throws MemberTidakDitemukanException, GameTidakDitemukanException, DataTidakValidException {
-        System.out.println("\n======== TRANSAKSI SESI BERMAIN (Association) ========");
+        System.out.println("\n======== TRANSAKSI SESI BERMAIN ========");
         System.out.println("1. Transaksi untuk satu member");
         System.out.println("2. Transaksi untuk seluruh member");
         int pilihan = bacaInteger("Pilih transaksi: ");

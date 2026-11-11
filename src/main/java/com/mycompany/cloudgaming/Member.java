@@ -1,6 +1,10 @@
 package com.mycompany.cloudgaming;
 
-public abstract class Member {
+import java.io.Serializable;
+
+public abstract class Member implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private int idMember;
     private String username;
     private String email;
@@ -34,6 +38,10 @@ public abstract class Member {
 
     public static int getTotalMemberTerdaftar() {
         return totalMemberTerdaftar;
+    }
+
+    public static void setTotalMemberTerdaftar(int total) {
+        totalMemberTerdaftar = total;
     }
 
     public void setUsername(String username) throws DataTidakValidException {

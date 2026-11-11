@@ -1,0 +1,8 @@
+[2026-11-11 15:10:16] MEMBER | Menambahkan budi (ID 8, tipe Gratis)
+[2026-11-11 15:16:02] MEMBER | Menambahkan budi1 (ID 8, tipe Gratis)
+[2026-11-11 15:17:37] TRANSAKSI #1 | Rizky (ID 6, VIP) | G002 - Elden Ring | 30 menit | BERHASIL
+[2026-11-11 15:17:57] FILE | Data disimpan ke data_cloudgaming.dat (8 member, 3 game)
+[2026-11-11 15:19:43] FILE | Data disimpan ke data_cloudgaming.dat (8 member, 3 game)
+[2026-11-11 15:20:37] FILE | Data dimuat dari data_cloudgaming.dat (8 member, 3 game)
+[2026-11-11 15:21:48] FILE | Data dimuat dari data_cloudgaming.dat (8 member, 3 game)
+[2026-11-11 15:24:00] FILE | Data disimpan ke data_cloudgaming.dat (8 member, 3 game)

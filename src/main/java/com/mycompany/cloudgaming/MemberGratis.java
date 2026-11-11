@@ -1,6 +1,8 @@
 package com.mycompany.cloudgaming;
 
 public class MemberGratis extends Member {
+    private static final long serialVersionUID = 1L;
+
     private static final int BATAS_WAKTU_HARIAN = 30;
     private static final String RESOLUSI_TETAP = "720p";
 

@@ -16,12 +16,22 @@ public class TransaksiSesiBermain {
             game.tambahSesi();
             System.out.println("Status   : BERHASIL (total main hari ini " + member.getDurasiBermainHariIni()
                     + " menit, total sesi game ini " + game.getTotalSesi() + ")");
+            LogAktivitas.catat("TRANSAKSI #" + jumlahTransaksi + " | " + member.getUsername() + " (ID "
+                    + member.getIdMember() + ", " + member.getTipe() + ") | " + game.getKode() + " - "
+                    + game.getJudul() + " | " + menit + " menit | BERHASIL");
         } else {
             System.out.println("Status   : DITOLAK (melebihi batas waktu harian member " + member.getTipe() + ")");
+            LogAktivitas.catat("TRANSAKSI #" + jumlahTransaksi + " | " + member.getUsername() + " (ID "
+                    + member.getIdMember() + ", " + member.getTipe() + ") | " + game.getKode() + " - "
+                    + game.getJudul() + " | " + menit + " menit | DITOLAK");
         }
     }
 
     public static int getJumlahTransaksi() {
         return jumlahTransaksi;
+    }
+
+    public static void setJumlahTransaksi(int jumlah) {
+        jumlahTransaksi = jumlah;
     }
 }

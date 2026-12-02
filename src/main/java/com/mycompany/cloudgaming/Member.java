@@ -1,6 +1,7 @@
 package com.mycompany.cloudgaming;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 public abstract class Member implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -9,6 +10,9 @@ public abstract class Member implements Serializable {
     private String username;
     private String email;
     private int durasiBermainHariIni;
+    private LocalDate tanggalBergabung = LocalDate.now();
+    private String catatan = "";
+    private boolean newsletter;
 
     private static int totalMemberTerdaftar = 0;
 
@@ -34,6 +38,30 @@ public abstract class Member implements Serializable {
 
     public int getDurasiBermainHariIni() {
         return durasiBermainHariIni;
+    }
+
+    public LocalDate getTanggalBergabung() {
+        return tanggalBergabung;
+    }
+
+    public void setTanggalBergabung(LocalDate tanggalBergabung) {
+        this.tanggalBergabung = tanggalBergabung;
+    }
+
+    public String getCatatan() {
+        return catatan == null ? "" : catatan;
+    }
+
+    public void setCatatan(String catatan) {
+        this.catatan = catatan == null ? "" : catatan.trim();
+    }
+
+    public boolean isNewsletter() {
+        return newsletter;
+    }
+
+    public void setNewsletter(boolean newsletter) {
+        this.newsletter = newsletter;
     }
 
     public static int getTotalMemberTerdaftar() {
@@ -76,6 +104,16 @@ public abstract class Member implements Serializable {
 
     public String getTipe() {
         return "Umum";
+    }
+
+    public String getInfoTeks() {
+        return "ID " + idMember + " | " + username + " | " + email + " | " + getTipe() + " | "
+                + getResolusi() + " | Main hari ini: " + durasiBermainHariIni + " menit";
+    }
+
+    @Override
+    public String toString() {
+        return username + " (ID " + idMember + ", " + getTipe() + ")";
     }
 
     public String getResolusi() {

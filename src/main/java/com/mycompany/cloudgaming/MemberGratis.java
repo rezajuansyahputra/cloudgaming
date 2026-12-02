@@ -21,6 +21,11 @@ public class MemberGratis extends Member {
     }
 
     @Override
+    public String getInfoTeks() {
+        return super.getInfoTeks() + " | Batas: " + BATAS_WAKTU_HARIAN + " menit/hari";
+    }
+
+    @Override
     public String getTipe() {
         return "Gratis";
     }

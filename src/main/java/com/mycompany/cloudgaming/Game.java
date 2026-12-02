@@ -41,6 +41,15 @@ public class Game implements Serializable {
         totalSesi++;
     }
 
+    public String getInfoTeks() {
+        return kode + " | " + judul + " | " + genre + " | Total sesi: " + totalSesi;
+    }
+
+    @Override
+    public String toString() {
+        return kode + " - " + judul;
+    }
+
     public void tampilkanInfo() {
         System.out.println("   Kode: " + kode + " | Judul: " + judul + " | Genre: " + genre
                 + " | Total sesi: " + totalSesi);

@@ -80,6 +80,11 @@ public class MemberPremium extends Member implements RiwayatProgres, ModeLiveStr
     }
 
     @Override
+    public String getInfoTeks() {
+        return super.getInfoTeks() + " | Biaya: Rp " + String.format("%,d", hitungBiaya()) + "/bulan";
+    }
+
+    @Override
     public String getTipe() {
         return "Premium";
     }

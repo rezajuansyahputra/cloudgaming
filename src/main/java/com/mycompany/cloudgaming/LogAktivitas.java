@@ -31,6 +31,22 @@ public class LogAktivitas {
         }
     }
 
+    public static String bacaLogTeks() {
+        File berkas = new File(NAMA_FILE);
+        if (!berkas.exists()) {
+            return "Belum ada log aktivitas. File " + NAMA_FILE + " belum dibuat.";
+        }
+        StringBuilder isi = new StringBuilder();
+        try (Scanner pembaca = new Scanner(berkas)) {
+            while (pembaca.hasNextLine()) {
+                isi.append(pembaca.nextLine()).append("\n");
+            }
+        } catch (FileNotFoundException e) {
+            return "[ERROR] File log tidak ditemukan: " + e.getMessage();
+        }
+        return isi.toString();
+    }
+
     public static void tampilkanLog() {
         System.out.println("\n============= LOG AKTIVITAS (" + NAMA_FILE + ") =============");
         File berkas = new File(NAMA_FILE);

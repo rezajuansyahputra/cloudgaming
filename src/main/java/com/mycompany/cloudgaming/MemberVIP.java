@@ -60,6 +60,11 @@ public class MemberVIP extends Member implements RiwayatProgres, ModeLiveStreami
     }
 
     @Override
+    public String getInfoTeks() {
+        return super.getInfoTeks() + " | Poin: " + poinLoyalitas;
+    }
+
+    @Override
     public String getTipe() {
         return "VIP";
     }

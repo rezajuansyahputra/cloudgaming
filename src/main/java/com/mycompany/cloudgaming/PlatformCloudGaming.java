@@ -75,8 +75,60 @@ public class PlatformCloudGaming {
         throw new MemberTidakDitemukanException("Member dengan username '" + username + "' tidak ditemukan.");
     }
 
+    public boolean isUsernameTerdaftar(String username) {
+        for (Member m : daftarMember) {
+            if (m.getUsername().equalsIgnoreCase(username.trim())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean isEmailTerdaftar(String email) {
+        for (Member m : daftarMember) {
+            if (m.getEmail().equalsIgnoreCase(email.trim())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void hapusMember(int id) throws MemberTidakDitemukanException {
+        Member target = cariMember(id);
+        daftarMember.remove(target);
+        LogAktivitas.catat("MEMBER | Menghapus " + target.getUsername() + " (ID " + target.getIdMember()
+                + ", tipe " + target.getTipe() + ")");
+    }
+
     public Member getMember(int index) {
         return daftarMember.get(index);
+    }
+
+    public ArrayList<Member> getDaftarMember() {
+        return new ArrayList<>(daftarMember);
+    }
+
+    public ArrayList<Game> getDaftarGame() {
+        ArrayList<String> kodeUrut = new ArrayList<>(katalogGame.keySet());
+        Collections.sort(kodeUrut);
+        ArrayList<Game> hasil = new ArrayList<>();
+        for (String kode : kodeUrut) {
+            hasil.add(katalogGame.get(kode));
+        }
+        return hasil;
+    }
+
+    public String getInfoPlatformTeks() {
+        return "Nama platform : " + nama + "\n\n"
+                + "Komponen internal:\n"
+                + "  " + serverUtama.getNama() + " | Lokasi: " + serverUtama.getLokasi()
+                + " | Kapasitas: " + serverUtama.getKapasitasSlot() + " slot\n"
+                + "  " + serverCadangan.getNama() + " | Lokasi: " + serverCadangan.getLokasi()
+                + " | Kapasitas: " + serverCadangan.getKapasitasSlot() + " slot\n"
+                + "Total kapasitas : " + (serverUtama.getKapasitasSlot() + serverCadangan.getKapasitasSlot()) + " slot\n\n"
+                + "Data yang dikelola:\n"
+                + "  Jumlah member pada ArrayList : " + daftarMember.size() + "\n"
+                + "  Jumlah game pada HashMap     : " + katalogGame.size();
     }
 
     public int getJumlahMember() {

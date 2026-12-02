@@ -11,3 +11,7 @@
 [2026-12-02 18:30:06] FILE | Data dimuat dari data_cloudgaming.dat (8 member, 3 game)
 [2026-12-02 18:30:26] FILE | Data disimpan ke data_cloudgaming.dat (8 member, 3 game)
 [2026-12-02 18:32:29] FILE | Data disimpan ke data_cloudgaming.dat (8 member, 3 game)
+[2026-12-02 20:37:00] FILE | Data dimuat dari data_cloudgaming.dat (8 member, 3 game)
+[2026-12-02 21:13:21] TRANSAKSI #2 | Reza (ID 1, Gratis) | G001 - Cyberpunk 2077 | 40 menit | DITOLAK
+[2026-12-02 21:13:46] TRANSAKSI #3 | Reza (ID 1, Gratis) | G001 - Cyberpunk 2077 | 40 menit | DITOLAK
+[2026-12-02 21:15:21] FILE | Data disimpan ke data_cloudgaming.dat (8 member, 3 game)

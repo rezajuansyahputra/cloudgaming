@@ -1,10 +1,11 @@
 package com.mycompany.cloudgaming;
 
+import com.mycompany.cloudgaming.model.*;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class CloudGaming {
-    private static final PlatformCloudGaming platform = new PlatformCloudGaming("Cloud Gaming Nusantara");
+    private static final CloudGamingModel platform = new CloudGamingModel("Cloud Gaming Nusantara");
 
     private static final Scanner scanner = new Scanner(System.in);
 
@@ -142,7 +143,7 @@ public class CloudGaming {
         } catch (DataTidakValidException e) {
             System.out.println("Gagal menambahkan: " + e.getMessage());
         } finally {
-            System.out.println("proses pendaftaran selesai. " + platform.getJumlahMember());
+            System.out.println("Blok finally: proses pendaftaran selesai. Jumlah data pada ArrayList: " + platform.getJumlahMember());
         }
     }
 
@@ -173,7 +174,7 @@ public class CloudGaming {
                 } catch (MemberTidakDitemukanException e) {
                     System.out.println("Pencarian Gagal: " + e.getMessage());
                 } finally {
-                    System.out.println("pencarian berdasarkan ID selesai diproses.");
+                    System.out.println("Blok finally: pencarian berdasarkan ID selesai diproses.");
                 }
                 break;
             case 2:
@@ -182,7 +183,7 @@ public class CloudGaming {
                 } catch (MemberTidakDitemukanException e) {
                     System.out.println("Pencarian Gagal: " + e.getMessage());
                 } finally {
-                    System.out.println("pencarian berdasarkan username selesai diproses.");
+                    System.out.println("Blok finally: pencarian berdasarkan username selesai diproses.");
                 }
                 break;
             case 3:
@@ -276,6 +277,7 @@ public class CloudGaming {
         for (int i = 0; i < platform.getJumlahMember(); i++) {
             mulaiStreaming(platform.getMember(i), game, menit);
         }
+        System.out.println("\nCatatan: hasil tiap member berbeda karena dynamic binding.");
     }
 
     private static void tampilkanTagihan() throws DataTidakValidException {
@@ -392,6 +394,8 @@ public class CloudGaming {
             prosesRiwayatProgres(platform.getMember(i));
             prosesLiveStreaming(platform.getMember(i), game);
         }
+        System.out.println("\nCatatan: abstract method dijalankan semua subclass, sedangkan method interface");
+        System.out.println("hanya dijalankan oleh member yang lolos pengecekan instanceof.");
     }
 
     private static void menuManajemenFile() {

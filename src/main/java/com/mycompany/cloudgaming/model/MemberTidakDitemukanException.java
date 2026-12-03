@@ -1,4 +1,4 @@
-package com.mycompany.cloudgaming;
+package com.mycompany.cloudgaming.model;
 
 public class MemberTidakDitemukanException extends Exception {
     public MemberTidakDitemukanException(String pesan) {

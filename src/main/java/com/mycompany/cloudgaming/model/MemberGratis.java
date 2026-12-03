@@ -1,4 +1,4 @@
-package com.mycompany.cloudgaming;
+package com.mycompany.cloudgaming.model;
 
 public class MemberGratis extends Member {
     private static final long serialVersionUID = 1L;

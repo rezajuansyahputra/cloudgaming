@@ -1,4 +1,4 @@
-package com.mycompany.cloudgaming;
+package com.mycompany.cloudgaming.controller;
 
 import java.util.List;
 import java.util.Optional;

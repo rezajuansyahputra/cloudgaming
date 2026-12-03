@@ -1,4 +1,4 @@
-package com.mycompany.cloudgaming;
+package com.mycompany.cloudgaming.model;
 
 import java.io.Serializable;
 

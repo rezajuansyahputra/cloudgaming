@@ -1,5 +1,7 @@
-package com.mycompany.cloudgaming;
+package com.mycompany.cloudgaming.model;
 
+import com.mycompany.cloudgaming.model.ModeLiveStreaming;
+import com.mycompany.cloudgaming.model.RiwayatProgres;
 import java.util.ArrayList;
 
 public class MemberPremium extends Member implements RiwayatProgres, ModeLiveStreaming {
